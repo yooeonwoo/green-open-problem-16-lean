@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem 16: Schoen–Sisask Upper Bound in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving the Schoen–Sisask (2016)
+    upper bound for Ben Green's Open Problem 16 (Green16.green_16_upper_bound): every subset
+    A of {1, ..., N} containing no solution to x + 3y = 2z + 2w in pairwise distinct elements
+    satisfies |A| << N exp(-c (log N)^(1/7)) for an absolute constant c > 0. The formalization
+    matches google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/16.lean)
+    verbatim and develops from scratch in ZMod p: Bohr set size, doubling, and regular radii;
+    Croot–Sisask almost-periodicity via exponential moments and L^infty upgrade; the Fourier
+    step and a local Chang lemma via Riesz products; density increment on Bohr sets via the
+    large/small sumset dichotomy and iteration; and transfer from {1, ..., N} to ZMod p.
+    This repository proves only the upper bound green_16_upper_bound and does not resolve the
+    open sharp asymptotic question green_16 or Zhao's open question zhao_question.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30", "11B75", "05D10"]
+
+sources:
+  - title: "Roth's theorem for four variables and additive structures in sums of sparse sets"
+    authors:
+      - "Tomasz Schoen"
+      - "Olof Sisask"
+    id: "doi:10.1017/fms.2016.2"
+    type: "paper"
+    location: "https://doi.org/10.1017/fms.2016.2"
+    relationship: "adapts"
+    note: >-
+      Establishes the N exp(-c (log N)^(1/7)) upper bound for translation-invariant four-variable
+      linear equations via Croot–Sisask almost-periodicity, Bohr sets, local Chang's lemma, and
+      density increment. This Lean 4 formalization adapts the argument directly to the equation
+      x + 3y = 2z + 2w in pairwise distinct integers.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "100 Open Problems (Problem 16)"
+    authors:
+      - "Ben Green"
+    id: "Green-Open-Problem-16"
+    type: "paper"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.16"
+    relationship: "background"
+    note: >-
+      Problem list formulating Problem 16 on the largest subset of {1, ..., N} avoiding distinct
+      solutions to x + 3y = 2z + 2w.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Solving a linear equation in a set of integers. I"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "doi:10.4064/aa-65-3-259-282"
+    type: "paper"
+    location: "https://doi.org/10.4064/aa-65-3-259-282"
+    relationship: "background"
+    note: >-
+      Proves the lower bound f(N) >> N^(1/2) for Green's Open Problem 16.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/16.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem statement Green16.green_16_upper_bound and supporting definitions
+      (Green16.SolutionFree, Green16.f) match google-deepmind/formal-conjectures commit
+      f606af160664c5a10952e9a957b100a1cd45bbeb verbatim (expanding the repository notation
+      `g ≪ f` directly to its definition `Asymptotics.IsBigO Filter.atTop (g : ℕ → ℝ) (f : ℕ → ℝ)`).
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/30742"
+    relationship: "adapts"
+    note: >-
+      GreenOpenProblem16/Proof.lean ports the independent 3,637-line proof submitted in
+      lefttosolve2/open-math-agents PR #30742 (commit fb68e68e5, check-proof SUCCESS) from
+      Lean 4.33.1 to Lean 4.35.0-rc2.
+  - id: "https://github.com/lefttosolve2/open-math-agents/commit/1a15755e37312cdc870ecbec7cb5aa4e7b148fb0"
+    relationship: "independent-of"
+    note: >-
+      An earlier independent 5,278-line Lean 4 proof of Green16.green_16_upper_bound was
+      contributed to Open Math Agents by Pedro Bessa (@nijv) on 2026-11-27. Our formalization
+      was constructed independently from scratch (3,637 lines) and qualified under Open Math
+      Agents' shortest-proof rule in PR #30742.
+
+status:
+  scope: >-
+    Proves Green16.green_16_upper_bound in full without sorry, native_decide, or custom axioms:
+    there exists c > 0 such that (fun N => (Green16.f N : ℝ)) =O[atTop]
+    (fun N => (N : ℝ) * Real.exp (-c * (Real.log N) ^ (1 / 7 : ℝ))).
+    Does not resolve the open sharp asymptotic problem green_16 or Zhao's question zhao_question.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2", "gemini-4-neon"]
+      framework: "Orca multi-agent orchestration"
+      tool_setup: >-
+        AI-assisted Lean 4 formalization under human direction: Claude Fable 5.2 developed the
+        modular Schoen–Sisask proof in ZMod p from scratch (20 modules assembled into 3,637 lines);
+        coordination, upstream statement audit, Lean 4.35.0-rc2 packaging, and independent
+        verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer specified the Schoen–Sisask ZMod p architecture, enforced zero-sorry
+        and standard-axiom requirements, audited exact statement correspondence with
+        google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed independently with AI assistance under human direction and verified mechanically
+    by Lean 4, leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The definitions Green16.SolutionFree and Green16.f and the theorem statement
+    Green16.green_16_upper_bound match google-deepmind/formal-conjectures commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in both namespace and type.
+    The only notational expansion is writing `Asymptotics.IsBigO Filter.atTop` explicitly in
+    place of FormalConjecturesForMathlib's shorthand `≪`, which is definitionally identical.
+    No hypotheses were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Green16"
+  statements:
+    - source: "Schoen–Sisask (2016) / FormalConjectures GreensOpenProblems/16.lean"
+      lean: "Green16.green_16_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green16.green_16_upper_bound from
+        FormalConjectures/GreensOpenProblems/16.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0). We also acknowledge Pedro
+  Bessa's earlier independent Lean 4 proof in Open Math Agents (commit 1a15755e37, 2026-11-27).
