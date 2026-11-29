@@ -1,5 +1,7 @@
 # Ben Green's Open Problem 16: Schoen–Sisask Upper Bound (Lean 4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642423.svg)](https://doi.org/10.5281/zenodo.24642423)
+
 A complete, sorry-free Lean 4 / Mathlib formalization proving the **Schoen–Sisask (2016) upper bound** for Ben Green's Open Problem 16 (`Green16.green_16_upper_bound`):
 
 > Let $f(N)$ be the maximum size of a subset $A \subseteq \{1, \dots, N\}$ with no solution to
