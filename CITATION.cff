@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Ben Green's Open Problem 16: Schoen–Sisask Upper Bound in Lean 4"
+authors:
+  - family-names: "Yoo"
+    given-names: "Eonwoo"
+    orcid: "https://orcid.org/0009-0007-9145-8904"
+repository-code: "https://github.com/yooeonwoo/green-open-problem-16-lean"
+url: "https://github.com/yooeonwoo/green-open-problem-16-lean"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-29"
+identifiers:
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000055&version=1"
+    description: "Palomar registry record PALOMAR-2026-11-28-000055 (version 1)"
+abstract: >-
+  A complete, sorry-free Lean 4 / Mathlib formalization proving the
+  Schoen–Sisask (2016) upper bound for Ben Green's Open Problem 16
+  (Green16.green_16_upper_bound): every subset A of {1, ..., N} containing no
+  solution to x + 3y = 2z + 2w in pairwise distinct elements satisfies |A| << N
+  exp(-c (log N)^(1/7)) for an absolute constant c > 0. The formalization
+  matches google-deepmind/formal-conjectures
+  (FormalConjectures/GreensOpenProblems/16.lean) verbatim and develops from
+  scratch in ZMod p: Bohr set size, doubling, and regular radii; Croot–Sisask
+  almost-periodicity via exponential moments and L^infty upgrade; the Fourier
+  step and a local Chang lemma via Riesz products; density increment on Bohr
+  sets via the large/small sumset dichotomy and iteration; and transfer from {1,
+  ..., N} to ZMod p. This repository proves only the upper bound
+  green_16_upper_bound and does not resolve the open sharp asymptotic question
+  green_16 or Zhao's open question zhao_question.
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "formalized mathematics"
+  - "Green's 100 open problems"
+  - "additive combinatorics"

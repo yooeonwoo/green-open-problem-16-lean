@@ -1,0 +1,39 @@
+{
+  "title": "Ben Green's Open Problem 16: Schoen–Sisask Upper Bound in Lean 4",
+  "description": "<p>A complete, sorry-free Lean 4 / Mathlib formalization proving the Schoen–Sisask (2016) upper bound for Ben Green's Open Problem 16 (Green16.green_16_upper_bound): every subset A of {1, ..., N} containing no solution to x + 3y = 2z + 2w in pairwise distinct elements satisfies |A| &lt;&lt; N exp(-c (log N)^(1/7)) for an absolute constant c &gt; 0. The formalization matches google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/16.lean) verbatim and develops from scratch in ZMod p: Bohr set size, doubling, and regular radii; Croot–Sisask almost-periodicity via exponential moments and L^infty upgrade; the Fourier step and a local Chang lemma via Riesz products; density increment on Bohr sets via the large/small sumset dichotomy and iteration; and transfer from {1, ..., N} to ZMod p. This repository proves only the upper bound green_16_upper_bound and does not resolve the open sharp asymptotic question green_16 or Zhao's open question zhao_question.</p>\n<p>Palomar registry record: <a href=\"https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000055&amp;version=1\">PALOMAR-2026-11-28-000055</a> (version 1), registered at source commit <code>fea79a1239d57cdc8b08dbed7f2076eb59774780</code>. Release v1.0.0 adds only the citation metadata files (.zenodo.json, CITATION.cff) on top of that commit; the Lean sources are unchanged.</p>\n<p>Classification: arXiv math.CO, math.NT; MSC2020 11B30, 11B75, 05D10.</p>\n<p>Sources: Tomasz Schoen, Olof Sisask, “Roth's theorem for four variables and additive structures in sums of sparse sets” (https://doi.org/10.1017/fms.2016.2) [adapted]; Ben Green, “100 Open Problems (Problem 16)” (https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf) [background]; Imre Z. Ruzsa, “Solving a linear equation in a set of integers. I” (https://doi.org/10.4064/aa-65-3-259-282) [background].</p>\n<p>Developed with AI assistance under human direction; models, tooling and contributor roles are documented in the automation section of formalization.yaml and in the README.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Yoo, Eonwoo",
+      "orcid": "0009-0007-9145-8904"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "formalized mathematics",
+    "Green's 100 open problems",
+    "additive combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1017/fms.2016.2",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-65-3-259-282",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000055&version=1",
+      "relation": "isDescribedBy"
+    }
+  ]
+}
